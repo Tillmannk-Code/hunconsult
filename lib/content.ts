@@ -55,6 +55,78 @@ export const footerColumns = [
   },
 ]
 
+export const tagline =
+  'HUNCONSULT – Firmengründung in Ungarn, deutschsprachig begleitet. Klar planen. Belastbar umsetzen.'
+
+export const megaNav = [
+  { label: 'Leistungsumfang', links: footerColumns[0].links },
+  { label: 'Kft. gründen', links: footerColumns[1].links },
+  { label: 'Kontakt', links: footerColumns[2].links.filter((l) => l.label !== 'HUNBLOG') },
+]
+
+export const blogHref = `${base}/hunblog/`
+
+export const heroSlides = [
+  {
+    image: '/images/beratung-gespraech.webp',
+    eyebrow: 'Firmengründung in Ungarn',
+    title: 'Kft. in Ungarn gründen',
+    text: 'Ihr Gründungspaket mit persönlicher Begleitung auf Deutsch.',
+  },
+  {
+    image: '/images/ud2.webp',
+    eyebrow: 'Norbert Péter und HUNCONSULT',
+    title: 'Persönlich begleitet',
+    text: 'Ich bin Norbert Péter. Ihr Ansprechpartner – auch nach der Gründung.',
+  },
+]
+
+export const fullservice = [
+  'Vorbereitung auf Deutsch',
+  'Begleitung zu Behörden',
+  'Persönliche Gründungsbegleitung',
+  'Deutschsprachige Buchhaltung',
+  'Begleitung zur Bank',
+  'Betreuung nach der Gründung',
+]
+
+export const searchTopics = [
+  { label: 'Firma in Ungarn gründen', href: `${base}/firma-in-ungarn-gruenden/` },
+  { label: 'Kft. und Körperschaftsteuer', href: `${base}/kft-vs-gmbh/` },
+  { label: 'Bankkonto und IBAN', href: `${base}/bankkonto-in-ungarn/` },
+  { label: 'Buchhaltung und Steuerberatung', href: `${base}/buchhaltung-kft-ungarn/` },
+]
+
+export const contactTopics = [
+  'Neue Kft. in Ungarn',
+  'Bestehende Kft.',
+  'Erweiterung nach Ungarn',
+  'Umzug und unternehmerische Tätigkeit',
+  'Noch nicht sicher',
+]
+
+export const footerServices = [
+  { label: 'Firmengründung in Ungarn', href: `${base}/firma-in-ungarn-gruenden/` },
+  { label: 'Betrieb in Ungarn vorbereiten', href: `${base}/leistungsumfang/` },
+  { label: 'Deutschsprachige Begleitung', href: `${base}/begleitung-gruendung-ungarn/` },
+  { label: 'Bankkonto und IBAN', href: `${base}/bankkonto-in-ungarn/` },
+  { label: 'Laufende Organisation', href: `${base}/buchhaltung-kft-ungarn/` },
+]
+
+export const footerInfo = [
+  { label: 'Firmengründung in Ungarn', href: `${base}/kft-in-ungarn-gruenden/` },
+  { label: 'Voraussetzungen und Unterlagen', href: `${base}/kft-in-ungarn-gruenden/` },
+  { label: 'Kosten und Leistungsumfang', href: `${base}/kosten-kft-gruendung-ungarn/` },
+  { label: 'Leistungen', href: `${base}/leistungsumfang/` },
+  { label: 'Kontakt', href: '#kontakt' },
+]
+
+export const legalLinks = [
+  { label: 'Datenschutz', href: `${base}/datenschutz/` },
+  { label: 'Impressum', href: `${base}/impressum/` },
+  { label: 'AGB', href: `${base}/agb/` },
+]
+
 export const pillars = [
   {
     title: 'Klarer Ablauf',

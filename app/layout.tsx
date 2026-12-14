@@ -1,14 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Newsreader } from 'next/font/google'
+import { Outfit, Public_Sans } from 'next/font/google'
+import { RevealObserver } from '@/components/site/reveal-observer'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter' })
-const newsreader = Newsreader({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-newsreader',
-  style: ['normal', 'italic'],
-})
+const publicSans = Public_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-public-sans' })
+const outfit = Outfit({ subsets: ['latin', 'latin-ext'], variable: '--font-outfit' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hunconsult.com'),
@@ -26,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0e1a24',
+  themeColor: '#121c27',
   colorScheme: 'light',
 }
 
@@ -36,9 +33,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={`${inter.variable} ${newsreader.variable} bg-background`}>
+    <html lang="de" className={`${publicSans.variable} ${outfit.variable} bg-background`}>
       <body className="antialiased">
         {children}
+        <RevealObserver />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

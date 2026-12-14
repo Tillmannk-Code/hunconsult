@@ -1,63 +1,62 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
-
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --color-ink-muted: var(--ink-muted);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+:root {
+  --background: #f1eeee;
+  --foreground: #0a1119;
+  --card: #ffffff;
+  --card-foreground: #0a1119;
+  --popover: #ffffff;
+  --popover-foreground: #0a1119;
+  --primary: #b8202e;
+  --primary-foreground: #ffffff;
+  --secondary: #121c27;
+  --secondary-foreground: #ffffff;
+  --muted: #eeeef0;
+  --muted-foreground: #4b535d;
+  --accent: #121c27;
+  --accent-foreground: #ffffff;
+  --destructive: #b8202e;
+  --destructive-foreground: #ffffff;
+  --border: #e4e2e2;
+  --input: #e4e2e2;
+  --ring: #b8202e;
+  --ink: #080d14;
+  --ink-foreground: #ffffff;
+  --radius: 0.625rem;
 }
 
-:root {
-  color-scheme: light;
-  /* Cool paper, Danube-slate ink, Hungarian red as the single accent */
-  --background: #f5f6f4;
-  --foreground: #0e1a24;
-  --card: #ffffff;
-  --card-foreground: #0e1a24;
-  --popover: #ffffff;
-  --popover-foreground: #0e1a24;
-  --primary: #0e1a24;
-  --primary-foreground: #f5f6f4;
-  --secondary: #e8ebe8;
-  --secondary-foreground: #0e1a24;
-  --muted: #e8ebe8;
-  --muted-foreground: #55626d;
-  --accent: #b51f2e;
-  --accent-foreground: #ffffff;
-  --destructive: #b51f2e;
-  --border: #d6dbd8;
-  --input: #c9cfcc;
-  --ring: #b51f2e;
-  --ink-muted: #9aa6ae;
-  --radius: 0.375rem;
+@theme inline {
+  --font-sans: var(--font-public-sans), 'Public Sans', system-ui, sans-serif;
+  --font-heading: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -66,53 +65,52 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-background text-foreground font-sans;
-    font-feature-settings: 'ss01', 'cv11';
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
   }
 }
 
-@layer utilities {
-  .eyebrow {
-    @apply text-xs font-medium uppercase;
-    letter-spacing: 0.18em;
+@utility eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  padding: 0.7rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+@utility site-card {
+  margin-inline: 0.9375rem;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1290px;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 3.75rem;
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-in > * {
-    animation: hero-in 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
-  }
-  .hero-in > *:nth-child(2) { animation-delay: 120ms; }
-  .hero-in > *:nth-child(3) { animation-delay: 240ms; }
-  .hero-in > *:nth-child(4) { animation-delay: 360ms; }
-  .hero-in > *:nth-child(5) { animation-delay: 480ms; }
-}
-
-@keyframes hero-in {
+@keyframes rise {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -120,5 +118,24 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+  }
+  .reveal.is-visible {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

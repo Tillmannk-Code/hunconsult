@@ -1,33 +1,31 @@
-import { SiteHeader } from '@/components/site/site-header'
-import { Hero } from '@/components/site/hero'
-import { Services } from '@/components/site/services'
-import { Process } from '@/components/site/process'
-import { Stats } from '@/components/site/stats'
-import { KftExplained } from '@/components/site/kft-explained'
 import { AfterFounding } from '@/components/site/after-founding'
-import { Testimonials } from '@/components/site/testimonials'
+import { Contact } from '@/components/site/contact'
 import { CtaBand } from '@/components/site/cta-band'
 import { Faq } from '@/components/site/faq'
-import { Blog } from '@/components/site/blog'
-import { Contact } from '@/components/site/contact'
+import { Hero } from '@/components/site/hero'
+import { IntroFullservice } from '@/components/site/intro-fullservice'
+import { KftExplained } from '@/components/site/kft-explained'
+import { Pillars } from '@/components/site/pillars'
 import { SiteFooter } from '@/components/site/site-footer'
+import { SiteHeader } from '@/components/site/site-header'
+import { StartSteps } from '@/components/site/start-steps'
+import { Testimonials } from '@/components/site/testimonials'
 
-export default function Page() {
+export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="flex flex-col gap-[30px]">
         <Hero />
-        <Services />
-        <Process />
-        <Stats />
-        <KftExplained />
+        <IntroFullservice />
+        <Pillars />
+        <StartSteps />
         <AfterFounding />
+        <KftExplained />
         <Testimonials />
-        <CtaBand />
         <Faq />
-        <Blog />
         <Contact />
+        <CtaBand />
       </main>
       <SiteFooter />
     </>

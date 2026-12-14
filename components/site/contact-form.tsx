@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { contact } from '@/lib/content'
+import { SendHorizontal } from 'lucide-react'
+import { contact, contactTopics } from '@/lib/content'
 
 const fieldClass =
-  'w-full rounded-sm border border-input bg-background px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40'
+  'h-[50px] w-full rounded-sm border border-transparent bg-ink-foreground/[0.07] px-5 text-[15px] text-ink-foreground placeholder:text-ink-foreground/55 focus:border-ink-foreground/30 focus:outline-none'
 
 export function ContactForm() {
   const [sent, setSent] = useState(false)
@@ -13,106 +13,90 @@ export function ContactForm() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    const topic = String(data.get('topic') ?? '')
     const body = [
       `Name: ${data.get('name')}`,
       `E-Mail: ${data.get('email')}`,
       `Telefon: ${data.get('phone') || '–'}`,
-      `Beteiligte: ${data.get('partners')}`,
-      `Start: ${data.get('start')}`,
+      `Worum geht es: ${contactTopics.includes(topic) ? topic : '–'}`,
       '',
       String(data.get('message') ?? ''),
     ].join('\n')
-    const subject = `Anfrage Kft.-Gründung – ${data.get('name')}`
+    const subject = `Erstgespräch – ${data.get('name')}`
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-sm font-medium">
-            Name
-          </label>
-          <input id="name" name="name" required autoComplete="name" maxLength={120} className={fieldClass} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-sm font-medium">
-            E-Mail
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            maxLength={160}
-            className={fieldClass}
-          />
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="phone" className="text-sm font-medium">
-          Telefon <span className="font-normal text-muted-foreground">(optional)</span>
-        </label>
-        <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className={fieldClass} />
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="partners" className="text-sm font-medium">
-            Gründen Sie allein oder mit weiteren Beteiligten?
-          </label>
-          <select id="partners" name="partners" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>
-              Bitte wählen
-            </option>
-            <option>Allein</option>
-            <option>Mit weiteren Beteiligten</option>
-            <option>Noch offen</option>
-          </select>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="start" className="text-sm font-medium">
-            Wann möchten Sie beginnen?
-          </label>
-          <select id="start" name="start" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>
-              Bitte wählen
-            </option>
-            <option>So bald wie möglich</option>
-            <option>In den nächsten Monaten</option>
-            <option>Noch offen</option>
-          </select>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="message" className="text-sm font-medium">
-          Ihr Vorhaben
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          maxLength={4000}
-          placeholder="Beschreiben Sie mir Ihre Tätigkeit und was Sie in Ungarn aufbauen möchten."
-          className={`${fieldClass} resize-y leading-relaxed`}
-        />
-      </div>
-      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {sent
-            ? 'Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht dort ab.'
-            : 'Ich melde mich persönlich bei Ihnen zurück.'}
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <label htmlFor="cf-name" className="sr-only">
+        Ihr Name
+      </label>
+      <input id="cf-name" name="name" required autoComplete="name" maxLength={120} placeholder="Ihr Name*" className={fieldClass} />
+      <label htmlFor="cf-email" className="sr-only">
+        Ihre E-Mail-Adresse
+      </label>
+      <input
+        id="cf-email"
+        name="email"
+        type="email"
+        required
+        autoComplete="email"
+        maxLength={160}
+        placeholder="Ihre E-Mail-Adresse*"
+        className={fieldClass}
+      />
+      <label htmlFor="cf-phone" className="sr-only">
+        Telefon (optional)
+      </label>
+      <input id="cf-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="Telefon (optional)" className={fieldClass} />
+      <label htmlFor="cf-topic" className="sr-only">
+        Worum geht es?
+      </label>
+      <select id="cf-topic" name="topic" required defaultValue="" className={`${fieldClass} [&>option]:text-foreground`}>
+        <option value="" disabled>
+          Worum geht es?*
+        </option>
+        {contactTopics.map((t) => (
+          <option key={t} value={t}>
+            {t}
+          </option>
+        ))}
+      </select>
+      <label htmlFor="cf-message" className="sr-only">
+        Ihre Nachricht
+      </label>
+      <textarea
+        id="cf-message"
+        name="message"
+        required
+        rows={4}
+        maxLength={3000}
+        placeholder="Ihre Nachricht*"
+        className={`${fieldClass} h-auto resize-none py-4`}
+      />
+      <label className="flex items-start gap-3 text-[13px] leading-relaxed text-ink-foreground/60">
+        <input type="checkbox" required className="mt-1 size-4 accent-primary" />
+        <span>
+          Ich habe die{' '}
+          <a href="https://hunconsult.com/datenschutz/" className="underline underline-offset-2 hover:text-ink-foreground">
+            Datenschutzerklärung
+          </a>{' '}
+          gelesen und stimme der Verarbeitung meiner Angaben zu.
+        </span>
+      </label>
+      <button
+        type="submit"
+        className="mt-2 flex h-[55px] items-center justify-center gap-3 rounded-sm bg-primary font-heading text-[15px] text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        Erstgespräch anfragen
+        <SendHorizontal className="size-4" aria-hidden="true" />
+      </button>
+      {sent && (
+        <p role="status" className="text-sm text-ink-foreground/70">
+          Ihr E-Mail-Programm wurde geöffnet. Falls nicht, schreiben Sie direkt an {contact.email}.
         </p>
-        <button
-          type="submit"
-          className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          Nachricht senden
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </button>
-      </div>
+      )}
     </form>
   )
 }
