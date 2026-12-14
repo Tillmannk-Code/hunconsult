@@ -1,78 +1,59 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { contact } from '@/lib/content'
+import Image from 'next/image'
+import { Check, MoveDown } from 'lucide-react'
 import { ContactForm } from './contact-form'
+
+const questions = [
+  'Welche Tätigkeit planen Sie?',
+  'Gründen Sie allein oder mit weiteren Beteiligten?',
+  'Wann möchten Sie beginnen?',
+]
 
 export function Contact() {
   return (
-    <section id="kontakt" className="py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
-        <div className="reveal flex flex-col gap-8 lg:col-span-5">
-          <p className="eyebrow flex items-center gap-3 text-muted-foreground">
-            <span className="h-px w-8 bg-accent" aria-hidden="true" />
-            Kontakt
-          </p>
-          <h2 className="font-serif text-4xl font-light leading-[1.05] tracking-tight md:text-5xl">
-            Sprechen wir miteinander
+    <section id="kontakt" aria-labelledby="kontakt-title" className="site-card py-16 lg:py-[70px]">
+      <div className="site-container grid gap-12 lg:grid-cols-[1fr_516px] lg:items-center lg:gap-4">
+        <div className="reveal flex flex-col gap-8 lg:pr-12">
+          <h2 id="kontakt-title" className="font-heading text-4xl font-medium md:text-[48px]">
+            Ihr erster Kontakt
           </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground text-pretty">
-            Erzählen Sie mir, was Sie planen und wann Sie beginnen möchten.
+          <hr className="border-border" />
+          <h3 className="font-heading text-[26px] font-medium">Was haben Sie vor?</h3>
+          <p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+            Eine kurze Nachricht genügt für den Anfang. Beschreiben Sie mir Ihre Tätigkeit und was Sie in Ungarn
+            aufbauen möchten.
           </p>
-
-          <ul className="flex flex-col border-t border-border">
-            <li>
-              <a href={contact.phoneHref} className="flex items-center gap-4 border-b border-border py-5 hover:text-accent">
-                <Phone className="size-5 text-accent" aria-hidden="true" />
-                <span className="flex flex-col">
-                  <span className="eyebrow text-muted-foreground">Telefon</span>
-                  <span className="tabular-nums">{contact.phoneDisplay}</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${contact.email}`} className="flex items-center gap-4 border-b border-border py-5 hover:text-accent">
-                <Mail className="size-5 text-accent" aria-hidden="true" />
-                <span className="flex flex-col">
-                  <span className="eyebrow text-muted-foreground">E-Mail</span>
-                  <span>{contact.email}</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={contact.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 border-b border-border py-5 hover:text-accent"
-              >
-                <MessageCircle className="size-5 text-accent" aria-hidden="true" />
-                <span className="flex flex-col">
-                  <span className="eyebrow text-muted-foreground">WhatsApp</span>
-                  <span className="tabular-nums">{contact.phoneDisplay}</span>
-                </span>
-              </a>
-            </li>
-            <li className="flex items-center gap-4 border-b border-border py-5">
-              <MapPin className="size-5 text-accent" aria-hidden="true" />
-              <address className="flex flex-col not-italic">
-                <span className="eyebrow text-muted-foreground">Sitz / Székhely</span>
-                <span>
-                  {contact.city}, {contact.street}
-                </span>
-              </address>
-            </li>
+          <ul className="flex flex-col gap-4">
+            {questions.map((q) => (
+              <li key={q} className="flex items-center gap-3 font-heading text-[17px] text-foreground">
+                <Check className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                {q}
+              </li>
+            ))}
           </ul>
-          <p className="text-sm text-muted-foreground">Ihre Fragen können Sie mir auf Deutsch stellen.</p>
+          <div className="flex items-center gap-5 rounded-[10px] bg-background p-5">
+            <Image
+              src="/images/norbert-cutout.webp"
+              alt="Norbert Péter"
+              width={72}
+              height={72}
+              className="size-[72px] shrink-0 rounded-full bg-card object-cover object-top"
+            />
+            <div className="flex flex-col gap-1">
+              <p className="font-heading text-[17px] text-foreground">Ich melde mich persönlich bei Ihnen zurück.</p>
+              <p className="text-[15px] text-muted-foreground">Ihre Fragen können Sie mir auf Deutsch stellen.</p>
+            </div>
+          </div>
         </div>
 
-        <div className="reveal flex flex-col gap-8 rounded-sm bg-card p-7 ring-1 ring-border md:p-12 lg:col-span-7">
-          <div className="flex flex-col gap-3">
-            <h3 className="font-serif text-3xl font-light md:text-4xl">Was haben Sie vor?</h3>
-            <p className="leading-relaxed text-muted-foreground text-pretty">
-              Eine kurze Nachricht genügt für den Anfang. Beschreiben Sie mir Ihre Tätigkeit und was Sie in Ungarn
-              aufbauen möchten.
-            </p>
+        <div className="reveal relative overflow-hidden rounded-[10px] bg-ink text-ink-foreground">
+          <Image src="/images/contact-card-bg.webp" alt="" fill sizes="516px" className="object-cover opacity-35" />
+          <div className="relative flex flex-col gap-6 px-8 py-12">
+            <div className="flex flex-col items-center gap-3 text-center">
+              <p className="font-heading text-[26px] font-medium">Erstgespräch anfragen</p>
+              <MoveDown className="size-7 text-ink-foreground/70" aria-hidden="true" />
+            </div>
+            <ContactForm />
           </div>
-          <ContactForm />
         </div>
       </div>
     </section>

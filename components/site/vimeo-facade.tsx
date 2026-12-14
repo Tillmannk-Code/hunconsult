@@ -3,13 +3,24 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { Play } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-export function VimeoFacade({ videoId, poster, title }: { videoId: string; poster: string; title: string }) {
+export function VimeoFacade({
+  videoId,
+  poster,
+  title,
+  className,
+}: {
+  videoId: string
+  poster: string
+  title: string
+  className?: string
+}) {
   const [active, setActive] = useState(false)
 
   if (active) {
     return (
-      <div className="relative aspect-video overflow-hidden rounded-sm bg-primary">
+      <div className={cn('relative aspect-[3/2] overflow-hidden rounded-[10px] bg-ink', className)}>
         <iframe
           src={`https://player.vimeo.com/video/${videoId}?autoplay=1&dnt=1`}
           title={title}
@@ -22,31 +33,23 @@ export function VimeoFacade({ videoId, poster, title }: { videoId: string; poste
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <button
-        type="button"
-        onClick={() => setActive(true)}
-        className="group relative aspect-video w-full overflow-hidden rounded-sm bg-primary text-primary-foreground"
-        aria-label={`Video abspielen: ${title}`}
-      >
-        <Image
-          src={poster}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03]"
-        />
-        <span className="absolute inset-0 bg-primary/30" aria-hidden="true" />
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex size-20 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg transition-transform group-hover:scale-105">
-            <Play className="ml-1 size-7 fill-current" aria-hidden="true" />
-          </span>
-        </span>
-      </button>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Das Video wird erst nach einem Klick auf die Vorschau von Vimeo geladen. Mit diesem Klick wird eine Verbindung
-        zu Vimeo hergestellt.
-      </p>
-    </div>
+    <button
+      type="button"
+      onClick={() => setActive(true)}
+      className={cn('group relative block aspect-[3/2] w-full overflow-hidden rounded-[10px] bg-ink', className)}
+      aria-label={`Video abspielen: ${title}`}
+    >
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <span className="absolute inset-0 bg-ink/25" aria-hidden="true" />
+      <span className="absolute bottom-6 right-6 flex size-16 items-center justify-center rounded-full bg-ink/85 text-ink-foreground transition-colors group-hover:bg-primary">
+        <Play className="ml-1 size-6 fill-current" aria-hidden="true" />
+      </span>
+    </button>
   )
 }
